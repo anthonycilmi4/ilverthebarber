@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IB Luxeman - Luxury Hair Prosthesis & Barbershop</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #000000;
+            --primary-gold: #C9A84C;
+            --secondary-gold: #E5D4A8;
+            --light-bg: #F8F8F8;
+            --text-dark: #1a1a1a;
+            --text-light: #666666;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Garamond', 'Georgia', serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .logo:hover {
+            color: var(--secondary-gold);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+            font-family: 'Arial', sans-serif;
+        }
+
+        nav a:hover {
+            color: var(--primary-gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(201, 168, 76, 0.1) 0%, transparent 50%);
+            animation: glow 4s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('./logo.png');
+            background-position: center;
+            background-size: 800px 800px;
+            background-repeat: no-repeat;
+            opacity: 0.08;
+            z-index: 2;
+        }
+
+        @keyframes glow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-brand {
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            line-height: 1.2;
+        }
+
+        .hero-tagline {
+            font-size: 1.3rem;
+            color: var(--secondary-gold);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: var(--primary-gold);
+            color: var(--primary-dark);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border: 2px solid var(--primary-gold);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: var(--primary-gold);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 2rem;
+            background: var(--primary-dark);
+        }
+
+        .about .section-title {
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--primary-gold);
+            margin-bottom: 3rem;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--light-bg) 0%, #e0e0e0 100%);
+            border: 2px solid var(--primary-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 1rem;
+            border-radius: 2px;
+        }
+
+        .about-text h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .about-text p {
+            color: #ccc;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 6rem 2rem;
+            background: var(--primary-dark);
+        }
+
+        .services .section-title {
+            color: #fff;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-category {
+            margin-bottom: 2rem;
+        }
+
+        .service-category-title {
+            font-size: 1.5rem;
+            color: var(--primary-gold);
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .service-card {
+            background: #1a1a1a;
+            padding: 2rem;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            border-color: var(--primary-gold);
+            box-shadow: 0 10px 40px rgba(201, 168, 76, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            font-size: 1.1rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .service-card p {
+            font-size: 0.85rem;
+            color: #aaa;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 6rem 2rem;
+            background: var(--primary-dark);
+        }
+
+        .gallery .section-title {
+            color: #fff;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #1a1a1a 100%);
+            border: 2px solid var(--primary-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary-gold);
+            font-size: 0.9rem;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(201, 168, 76, 0.2);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 2rem;
+            background: var(--primary-dark);
+            color: #fff;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .contact-info h3 {
+            font-size: 1.3rem;
+            color: var(--primary-gold);
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .contact-info-item {
+            margin-bottom: 2rem;
+        }
+
+        .contact-info-item label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--secondary-gold);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .contact-info-item p {
+            font-size: 1.1rem;
+            color: #fff;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--primary-gold);
+            color: var(--primary-gold);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-gold);
+            color: var(--primary-dark);
+        }
+
+        .contact-cta {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .cta-button-secondary {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border: 2px solid var(--primary-gold);
+            color: var(--primary-gold);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .cta-button-secondary:hover {
+            background: var(--primary-gold);
+            color: var(--primary-dark);
+        }
+
+        .rating-badge {
+            background: rgba(201, 168, 76, 0.1);
+            border: 1px solid var(--primary-gold);
+            padding: 1rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .rating-stars {
+            color: var(--primary-gold);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .rating-text {
+            font-size: 0.9rem;
+            color: var(--secondary-gold);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: var(--text-light);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+                font-size: 0.8rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-tagline {
+                font-size: 1rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .cta-button, .cta-button-secondary {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.8rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .service-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo" id="logoLink">IB Luxeman</div>
+        <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <div class="hero-brand">Ilverth Barber</div>
+            <h1>Precision. Luxury. Confidence.</h1>
+            <div class="hero-tagline">Elite Hair Prosthesis & Barbershop Services</div>
+            <a href="https://booksy.com/en-us/instant-experiences/widget/1004146?instant_experiences_enabled=true&ig_ix=true&is_fb=1" target="_blank" class="cta-button">Book Now</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-subtitle">About</div>
+            <h2 class="section-title">Master Craftsman</h2>
+            
+            <div class="about-content">
+                <div class="about-image">
+                    Placeholder Image<br>(400x400px)
+                </div>
+                <div class="about-text">
+                    <h2>Welcome to IB Luxeman</h2>
+                    <p>With over a decade of expertise in precision hair prosthesis solutions and luxury barbering, Ilverth Barber has established himself as a premier craftsman in the industry.</p>
+                    <p>Every client receives personalized attention and access to the finest hair prosthesis technology and traditional barbershop expertise combined. We believe that confidence starts with looking your absolute best.</p>
+                    <p>At IB Luxeman, we're dedicated to providing uncompromising quality, meticulous craftsmanship, and an experience that reflects the true meaning of luxury.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-subtitle">Our Expertise</div>
+            <h2 class="section-title">Services</h2>
+            
+            <div class="services-grid">
+                <div class="service-category">
+                    <h3 class="service-category-title">Hair Prosthesis</h3>
+                    <div class="service-card">
+                        <h3>Hair Prosthesis</h3>
+                        <p>Complete hair prosthesis fitting and customization with premium materials</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Frontal Capilar</h3>
+                        <p>Specialized frontal hairline prosthesis solutions</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Reinstalación</h3>
+                        <p>Professional reinstallation and repositioning services</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>VIP Maintenance</h3>
+                        <p>Exclusive maintenance package for premium clients</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Hair Prosthesis Evaluation</h3>
+                        <p>Comprehensive consultation and evaluation services</p>
+                    </div>
+                </div>
+
+                <div class="service-category">
+                    <h3 class="service-category-title">Barbershop</h3>
+                    <div class="service-card">
+                        <h3>Haircut</h3>
+                        <p>Classic and modern haircut styles</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Haircut & Beard</h3>
+                        <p>Complete facial grooming package</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Taper</h3>
+                        <p>Precision fade and taper services</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Color & Haircut</h3>
+                        <p>Expert color treatment combined with precision cuts</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Highlights</h3>
+                        <p>Premium highlighting and color enhancement</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Hair Straightening</h3>
+                        <p>Professional straightening treatments</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Waves</h3>
+                        <p>Professional wave setting and maintenance</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Curly Hair</h3>
+                        <p>Specialized styling for textured hair</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Beard Grooming</h3>
+                        <p>Complete beard care and styling</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Shape Up</h3>
+                        <p>Precise line work and design details</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <div class="section-subtitle">Portfolio</div>
+            <h2 class="section-title">Gallery</h2>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">Photo 1</div>
+                <div class="gallery-item">Photo 2</div>
+                <div class="gallery-item">Photo 3</div>
+                <div class="gallery-item">Photo 4</div>
+                <div class="gallery-item">Photo 5</div>
+                <div class="gallery-item">Photo 6</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-subtitle" style="color: var(--secondary-gold);">Get In Touch</div>
+            <h2 class="section-title" style="color: #fff;">Contact & Booking</h2>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Visit Us</h3>
+                    
+                    <div class="contact-info-item">
+                        <label>Location</label>
+                        <p>189 E 108th St<br>New York, NY 10029</p>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <label>Follow Us</label>
+                        <p style="margin-bottom: 1rem;">@ilverthbarber</p>
+                        <div class="social-links">
+                            <a href="https://instagram.com/ilverthbarber" target="_blank">📱</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <label>Rating</label>
+                        <p>⭐ 5.0 Stars</p>
+                    </div>
+                </div>
+
+                <div class="contact-cta">
+                    <div class="rating-badge">
+                        <div class="rating-stars">★ ★ ★ ★ ★</div>
+                        <div class="rating-text">Premium Service Excellence</div>
+                    </div>
+                    <a href="https://booksy.com/en-us/instant-experiences/widget/1004146?instant_experiences_enabled=true&ig_ix=true&is_fb=1" target="_blank" class="cta-button-secondary">Book on Booksy</a>
+                    <a href="https://instagram.com/ilverthbarber" target="_blank" class="cta-button-secondary">Follow on Instagram</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 IB Luxeman. Ilverth Barber. Premium Hair Prosthesis & Barbershop Services.</p>
+    </footer>
+
+    <script>
+        // Logo click to scroll to top
+        document.getElementById('logoLink').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll animation for elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .gallery-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+
+        // Active nav link highlighting
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.style.color = 'var(--primary-gold)';
+                } else {
+                    link.style.color = '#fff';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
